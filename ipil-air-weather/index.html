@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dff2ff">
+  <title>Ipil Air & Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="sky sky-one"></div><div class="sky sky-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">☁</span><span>Ipil <b>Air & Weather</b></span></a>
+    <div class="top-actions">
+      <span class="live-dot">● LIVE DATA</span>
+      <button class="refresh-btn" id="refreshBtn" aria-label="Refresh weather data">↻ <span>Refresh</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">LOCAL WEATHER & AIR QUALITY</p>
+        <h1>Good day, Ipil! <span>☀️</span></h1>
+        <p class="subtitle">Your daily guide to the sky and the air around you.</p>
+      </div>
+      <div class="location-pill">📍 Ipil, Zamboanga Sibugay</div>
+    </section>
+
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow light">CURRENT WEATHER</p>
+        <div class="temperature-line"><span id="temperature">--</span><span class="degree">°C</span><span class="weather-icon" id="weatherIcon">🌤️</span></div>
+        <h2 id="weatherDescription">Loading weather...</h2>
+        <p id="currentDetails">Getting the latest conditions for Ipil</p>
+        <p class="updated" id="updatedAt">Waiting for data…</p>
+      </div>
+      <div class="hero-sun" aria-hidden="true">☀️</div>
+      <div class="hero-stats">
+        <div><span>Feels like</span><b id="feelsLike">--°C</b></div>
+        <div><span>Humidity</span><b id="humidity">--%</b></div>
+        <div><span>Wind speed</span><b id="wind">-- km/h</b></div>
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">TODAY AT A GLANCE</p><h2>Weather overview</h2></div>
+      <span class="date-label" id="todayLabel">Local time</span>
+    </section>
+    <section class="metric-grid">
+      <article class="metric-card"><div class="metric-top"><span>🌧️</span><small>RAIN CHANCE</small></div><strong id="rainChance">--%</strong><p>Chance of precipitation</p></article>
+      <article class="metric-card"><div class="metric-top"><span>💧</span><small>HUMIDITY</small></div><strong id="humidityCard">--%</strong><p>Relative humidity</p></article>
+      <article class="metric-card"><div class="metric-top"><span>🌬️</span><small>WIND</small></div><strong id="windCard">-- km/h</strong><p>Current wind speed</p></article>
+      <article class="metric-card"><div class="metric-top"><span>🌡️</span><small>UV INDEX</small></div><strong id="uvIndex">--</strong><p>Daily maximum</p></article>
+    </section>
+
+    <section class="air-card">
+      <div class="air-title"><div><p class="eyebrow">BREATHE SMART</p><h2>Air quality in Ipil</h2></div><span class="air-symbol">🍃</span></div>
+      <div class="air-main">
+        <div><span class="aqi-number" id="aqi">--</span><span class="aqi-label">US AQI</span></div>
+        <div><span class="aqi-status" id="aqiStatus">Checking air quality</span><p id="aqiAdvice">Air quality information will appear here.</p></div>
+      </div>
+      <div class="pollutants">
+        <div><span>PM2.5</span><b id="pm25">-- μg/m³</b></div>
+        <div><span>PM10</span><b id="pm10">-- μg/m³</b></div>
+      </div>
+      <div class="aqi-scale"><span>Good</span><span>Moderate</span><span>Unhealthy</span></div>
+      <div class="scale-bar"><i></i></div>
+    </section>
+
+    <section class="section-heading chart-heading">
+      <div><p class="eyebrow">EXPLORE THE DATA</p><h2>Weather & air quality charts</h2><p class="section-subtitle">Live hourly forecast data from two public APIs.</p></div>
+      <div class="range-control" role="group" aria-label="Chart time range">
+        <button class="range-btn active" data-range="24">24H</button>
+        <button class="range-btn" data-range="48">48H</button>
+        <button class="range-btn" data-range="168">7 DAYS</button>
+      </div>
+    </section>
+    <section class="charts-grid">
+      <article class="chart-card"><div class="chart-title"><div><span class="chart-icon">🌡️</span><h3>Temperature forecast</h3></div><span>°C</span></div><p>How the temperature changes over time.</p><div class="chart-wrap"><canvas id="temperatureChart"></canvas></div></article>
+      <article class="chart-card"><div class="chart-title"><div><span class="chart-icon">🌦️</span><h3>Rain & wind forecast</h3></div><span>% / km/h</span></div><p>Compare rain probability with wind speed.</p><div class="chart-wrap"><canvas id="rainChart"></canvas></div></article>
+      <article class="chart-card chart-wide"><div class="chart-title"><div><span class="chart-icon">🍃</span><h3>Air quality trend</h3></div><span>AQI / μg/m³</span></div><p>Hourly US AQI and PM2.5 levels.</p><div class="chart-wrap"><canvas id="airChart"></canvas></div></article>
+    </section>
+
+    <section class="tips-card">
+      <div class="tips-icon">💡</div><div><p class="eyebrow">DAILY REMINDER</p><h2>Stay weather-aware</h2><p>Check the rain forecast before going out, stay hydrated on hot days, and limit strenuous outdoor activity when air quality is poor.</p></div>
+    </section>
+    <footer><span>☁ Ipil Air & Weather</span><span>Data: Open-Meteo Forecast & Air Quality APIs</span><span id="footerStatus">Ready</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
